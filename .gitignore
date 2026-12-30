@@ -11,9 +11,10 @@ backend/__pycache__/
 **/__pycache__/
 *.pyc
 
-# datasets (large files)
-backend/data/
-*.csv
+# datasets (keep only required runtime CSVs; ignore large/unused files)
+backend/data/*
+!backend/data/job_title_des.csv
+!backend/data/Courses.csv
 *.xlsx
 *.npy
 

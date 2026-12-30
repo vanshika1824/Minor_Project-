@@ -1,1 +1,1 @@
-web: gunicorn -w 2 -b 0.0.0.0:$PORT -t 30 --access-logfile - app:app
+web: gunicorn -w 1 --threads 4 -b 0.0.0.0:$PORT -t 60 --access-logfile - app:app

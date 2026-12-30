@@ -50,9 +50,9 @@ A full-stack career readiness and competency diagnostic platform built with **Re
 │   ├── requirements.txt            # Full dependency list
 │   ├── Procfile                    # Gunicorn start command for deployment
 │   ├── .env.example                # Backend environment variable template
-│   └── data/                       # Datasets (gitignored — add locally or on deploy)
-│       ├── job_title_des.csv       # Required
-│       └── Courses.csv             # Optional (enables course recommendations)
+│   └── data/                       # Runtime datasets included in repo
+│       ├── job_title_des.csv       # Required (job matching, skill gap, market insights)
+│       └── Courses.csv             # Course recommendations
 ├── frontend/
 │   ├── src/
 │   │   ├── config.js               # API base URL (reads VITE_API_BASE_URL)
@@ -207,8 +207,8 @@ Provision a managed MySQL 8 instance (e.g., **Aiven**, **Railway**, or **TiDB Cl
 ### 2. Backend (Render / Railway)
 - **Root Directory**: `backend`
 - **Build Command**: `pip install -r requirements_optimized.txt`
-- **Start Command**: `gunicorn -w 2 -b 0.0.0.0:$PORT -t 60 --access-logfile - app:app`
-- **Dataset**: Ensure `backend/data/job_title_des.csv` is available on the server (e.g., mounted disk or downloaded during build).
+- **Start Command**: `gunicorn -w 1 --threads 4 -b 0.0.0.0:$PORT -t 60 --access-logfile - app:app`
+- **Dataset**: `backend/data/job_title_des.csv` and `backend/data/Courses.csv` are already included in the repository.
 - **Environment Variables**:
   - `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`
   - `DB_SSL=true` (if required by your MySQL provider)
